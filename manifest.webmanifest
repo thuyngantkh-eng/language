@@ -1,0 +1,17 @@
+{
+  "name": "Language Journey",
+  "short_name": "Language",
+  "description": "Personal multi-language learning tracker",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8FF",
+  "theme_color": "#7C5CFF",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
