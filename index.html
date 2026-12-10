@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Language Tracker - English, 中文, Français</title>
+<style>
+:root{--bg:#f5f6f3;--card:#fff;--text:#20231f;--muted:#73786f;--line:#dde0d8;--accent:#315c45;--accent-soft:#e8efe9;--en:#315fbb;--zh:#c85520;--fr:#7650a8;--good:#24834f;--warn:#a96712;--danger:#b94141;--radius:16px}
+:root[data-theme="dark"]{--bg:#171917;--card:#202320;--text:#edf0eb;--muted:#a8afa6;--line:#363b36;--accent:#87bc9d;--accent-soft:#26372d;--en:#81a8f2;--zh:#f08a59;--fr:#b99ae7;--good:#64ce8a;--warn:#efb76b;--danger:#f08b8b;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.shell{max-width:1180px;margin:auto;padding:18px}.top{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:var(--accent);color:#fff;font-size:22px}
+h1,h2,h3,p{margin-top:0}h1{font-size:22px;margin-bottom:1px}h2{font-size:17px;margin-bottom:12px}h3{font-size:15px;margin-bottom:8px}.muted{color:var(--muted);font-size:13px}
+.actions,.row,.filter,.seg,.tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.actions{justify-content:flex-end}
+.btn,.icon-btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.danger{color:var(--danger)}.icon-btn{width:38px;height:38px;padding:0}
+.tabs{border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto;flex-wrap:nowrap}.tabs button{border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);padding:10px 12px;white-space:nowrap}.tabs button.on{color:var(--text);border-color:var(--accent);font-weight:700}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(12,minmax(0,1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}.span3{grid-column:span 3}.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}
+.metric{font-size:29px;font-weight:750;line-height:1.15}.tag{display:inline-flex;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}.English{background:#e7eefb;color:var(--en)}.Chinese{background:#fae8df;color:var(--zh)}.French{background:#efe8f7;color:var(--fr)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}.English .bar i,.bar.en i{background:var(--en)}.Chinese .bar i,.bar.zh i{background:var(--zh)}.French .bar i,.bar.fr i{background:var(--fr)}
+.progress-line{display:grid;grid-template-columns:118px 1fr 44px;gap:9px;align-items:center;margin:8px 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:710px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:12px;font-weight:650}
+.vocab-table{min-width:1680px}.vocab-table td{max-width:220px}.vocab-table td:first-child{min-width:160px}.compact{font-size:12px}.heatmap{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.heat-cell{min-height:58px;border:1px solid var(--line);border-radius:9px;padding:6px;background:var(--bg);font-size:11px}.heat-cell strong{display:block;font-size:13px}.heat-cell.level-1{background:color-mix(in srgb,var(--accent) 18%,var(--card))}.heat-cell.level-2{background:color-mix(in srgb,var(--accent) 38%,var(--card))}.heat-cell.level-3{background:color-mix(in srgb,var(--accent) 65%,var(--card));color:#fff}.month-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.month-head input{width:auto}.rank{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.rank:last-child{border-bottom:0}.rank b{min-width:28px;color:var(--accent)}.planning-tip{padding:12px;border:1px solid var(--line);border-radius:11px;margin-top:8px;background:var(--accent-soft)}
+.field{display:grid;gap:5px;margin-bottom:11px}.field label{font-size:12px;color:var(--muted);font-weight:650}input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 10px}textarea{min-height:74px;resize:vertical}.filter input,.filter select{width:auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty{text-align:center;padding:28px;color:var(--muted)}.notice{border-left:3px solid var(--warn);padding:8px 12px;background:var(--accent-soft);border-radius:8px}
+.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:20}.modal-panel{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--card);border-radius:18px;padding:18px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.list-item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.list-item:first-child{border-top:0}.list-item strong{display:block}.right{text-align:right}.streak{font-size:24px}.goal{display:flex;gap:8px;align-items:center}.goal .bar{flex:1}
+@media(max-width:760px){.shell{padding:12px}.top{align-items:flex-start}.top .actions{max-width:48%}.span3,.span4,.span6,.span8{grid-column:span 12}.two{grid-template-columns:1fr}.filter input,.filter select{width:100%}.progress-line{grid-template-columns:92px 1fr 40px}.brand .muted{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="brand-mark">A</div><div><h1>Language Journey</h1><div class="muted" id="greeting">English · 中文 · Français</div></div></div>
+    <div class="actions"><button class="icon-btn" id="themeBtn" title="Đổi giao diện">◐</button><button class="btn" id="exportBtn">Xuất dữ liệu</button><button class="btn primary" id="quickBtn">+ Ghi học nhanh</button></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="view"></main>
+</div>
+<script>
+const LANGS=[
+  {key:'English',short:'EN',flag:'🇬🇧',name:'Tiếng Anh',levels:['A1','A2','B1','B2','C1','C2']},
+  {key:'Chinese',short:'中',flag:'🇨🇳',name:'Tiếng Trung',levels:['HSK1','HSK2','HSK3','HSK4','HSK5','HSK6']},
+  {key:'French',short:'FR',flag:'🇫🇷',name:'Tiếng Pháp',levels:['A1','A2','B1','B2','C1','C2']}
+];
+const SKILLS=['Listening','Speaking','Reading','Writing','Grammar','Vocabulary'];
+const SKILL_VI={Listening:'Nghe',Speaking:'Nói',Reading:'Đọc',Writing:'Viết',Grammar:'Ngữ pháp',Vocabulary:'Từ vựng'};
+const TYPES=['YouTube','Website','App','Course','Book','Podcast','Other'];
+const TABS=[['dashboard','Tổng quan'],['monthly','Theo tháng'],['resources','Nguồn học'],['journal','Nhật ký'],['vocabulary','Từ vựng'],['review','Đánh giá'],['settings','Cài đặt']];
+const empty={profile:{name:'',dailyMinutes:30,targetDate:'',theme:'light'},resources:[],logs:[],vocabulary:[],goals:{},notes:{}};
+let state=load(),tab='dashboard',filterLang='All',filterSkill='',filterStatus='',monthView='';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+monthView=today().slice(0,7);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const langInfo=k=>LANGS.find(x=>x.key===k)||LANGS[0];
+const label=(l,s)=>`${langInfo(l).flag} ${SKILL_VI[s]||s}`;
+const tag=l=>`<span class="tag ${l}">${langInfo(l).short}</span>`;
+const option=(a,v,all='')=>`${all?`<option value="">${all}</option>`:''}${a.map(x=>`<option value="${esc(x)}"${x===v?' selected':''}>${esc(x)}</option>`).join('')}`;
+const hours=m=>`${(Number(m||0)/60).toFixed(1)}h`;
+const pct=(n,d)=>d?Math.min(100,Math.round(n/d*100)):0;
+const bar=(n,d,c='')=>`<div class="bar ${c}"><i style="width:${pct(n,d)}%"></i></div>`;
+const inFilter=x=>filterLang==='All'||x.lang===filterLang;
+function load(){try{const parsed=JSON.parse(localStorage.getItem('languageJourneyV2'));return parsed?{...empty,...parsed,profile:{...empty.profile,...parsed.profile},goals:{...parsed.goals},notes:{...parsed.notes}}:structuredClone(empty)}catch{return structuredClone(empty)}}
+function save(){localStorage.setItem('languageJourneyV2',JSON.stringify(state))}
+function getGoal(l,s){return state.goals[`${l}|${s}`]||{target:20,currentLevel:'',goalLevel:'',focus:''}}
+function setGoal(l,s,k,v){const key=`${l}|${s}`;state.goals[key]={...getGoal(l,s),[k]:v};save()}
+function completed(l,s){return state.logs.filter(x=>x.lang===l&&x.skill===s&&x.status==='Completed').length}
+function streak(){const dates=new Set(state.logs.map(x=>x.date));let n=0,d=new Date();for(let i=0;i<365;i++){const k=todayOf(d);if(dates.has(k)){n++;d.setDate(d.getDate()-1)}else if(i===0){d.setDate(d.getDate()-1)}else break}return n}
+function todayOf(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function monthName(value){const [y,m]=value.split('-').map(Number);return new Intl.DateTimeFormat('vi-VN',{month:'long',year:'numeric'}).format(new Date(y,m-1,1))}
+function countBy(items,key){const result={};items.forEach(item=>{const value=item[key]||'Chưa phân loại';result[value]=(result[value]||0)+1});return Object.entries(result).sort((a,b)=>b[1]-a[1])}
+function monthlyLogs(){return state.logs.filter(inFilter).filter(x=>x.date?.startsWith(monthView))}
+function planningAdvice(logs){
+ const weekdays=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+ const dayCounts=countBy(logs.map(x=>({day:weekdays[new Date(`${x.date}T12:00:00`).getDay()]})),'day');
+ const skillCounts=countBy(logs,'skill'),topicCounts=countBy(logs,'topic');
+ const avg=logs.length?Math.round(logs.reduce((sum,x)=>sum+Number(x.minutes||0),0)/logs.length):0;
+ const mostDay=dayCounts[0]?.[0]||'chưa đủ dữ liệu';
+ const topSkill=skillCounts[0]?.[0]||'';
+ const weak=SKILLS.filter(s=>!skillCounts.some(([name])=>name===s))[0]||SKILLS.at(-1);
+ const duration=Math.max(15,Math.min(90,state.profile.dailyMinutes||30));
+ return {
+  day:mostDay,avg,topSkill,weak,
+  topic:topicCounts[0]?.[0]||'chưa đủ dữ liệu',
+  text:`Dựa trên ${logs.length} buổi học: hãy giữ lịch học vào ${mostDay}, mỗi phiên khoảng ${duration} phút. `+
+   (topSkill?`Bạn học ${SKILL_VI[topSkill]} nhiều nhất, nên duy trì 2/3 thời lượng cho kỹ năng này và dành 1/3 để cải thiện ${SKILL_VI[weak]}. `:'')+
+   `Thêm một buổi ôn ngắn 10 phút sau 24 giờ và một buổi tự kiểm tra vào cuối tuần.`
+ };
+}
+function renderTabs(){ $('#tabs').innerHTML=TABS.map(([k,v])=>`<button class="${tab===k?'on':''}" data-tab="${k}">${v}</button>`).join('')}
+function render(){document.documentElement.dataset.theme=state.profile.theme||'light';$('#greeting').textContent=state.profile.name?`Xin chào, ${state.profile.name} · English · 中文 · Français`:'English · 中文 · Français';renderTabs();$('#view').innerHTML=views[tab]()}
+function activeLanguages(){return LANGS.filter(l=>filterLang==='All'||l.key===filterLang)}
+const views={
+ dashboard(){
+  const logs=state.logs.filter(inFilter),minutes=logs.reduce((a,x)=>a+Number(x.minutes||0),0),done=logs.filter(x=>x.status==='Completed').length;
+  const due=state.vocabulary.filter(v=>v.nextReview<=today()&&v.box<5).length;
+  const cards=activeLanguages().map(l=>{
+   const all=SKILLS.reduce((a,s)=>a+Number(getGoal(l.key,s).target||0),0),complete=SKILLS.reduce((a,s)=>a+completed(l.key,s),0);
+   return `<div class="card span4"><div class="row" style="justify-content:space-between"><h2>${l.flag} ${l.name}</h2>${tag(l.key)}</div><div class="metric">${pct(complete,all)}%</div><div class="muted">${complete}/${all||0} bài hoàn thành</div>${bar(complete,all,l.key.toLowerCase())}</div>`;
+  }).join('');
+  const recent=logs.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+  return `<div class="filter card"><select id="dashLang">${option(['All','English','Chinese','French'],filterLang,'Tất cả ngôn ngữ')}</select><span class="muted">Mục tiêu mỗi ngày: ${state.profile.dailyMinutes||30} phút</span></div>
+  <div class="grid"><div class="card span3"><div class="muted">Tổng thời gian</div><div class="metric">${hours(minutes)}</div></div><div class="card span3"><div class="muted">Bài hoàn thành</div><div class="metric">${done}</div></div><div class="card span3"><div class="muted">Chuỗi học</div><div class="metric streak">${streak()} ngày 🔥</div></div><div class="card span3"><div class="muted">Từ cần ôn</div><div class="metric">${due}</div></div>${cards}
+  <section class="card span8"><h2>Hoạt động gần đây</h2>${recent.length?`<div class="table-wrap"><table><thead><tr><th>Ngày</th><th>Ngôn ngữ</th><th>Nội dung</th><th>Thời gian</th></tr></thead><tbody>${recent.map(x=>`<tr><td>${x.date}</td><td>${tag(x.lang)}</td><td><strong>${esc(x.topic)}</strong><div class="muted">${esc(x.note||'')}</div></td><td>${x.minutes||0} phút</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Ghi buổi học đầu tiên để bắt đầu hành trình.</div>'}</section>
+  <section class="card span4"><h2>Hôm nay</h2><div class="notice">Chọn một kỹ năng nhỏ, học có chủ đích và ghi lại kết quả.</div><div style="margin-top:14px">${activeLanguages().map(l=>`<div class="list-item"><span>${l.flag} ${l.name}</span><button class="btn" onclick="openLog('${l.key}')">Ghi học</button></div>`).join('')}</div></section></div>`;
+ },
+  monthly(){
+   const logs=monthlyLogs(),minutes=logs.reduce((sum,x)=>sum+Number(x.minutes||0),0),completedCount=logs.filter(x=>x.status==='Completed').length;
+   const activeDays=new Set(logs.map(x=>x.date)).size,[year,month]=monthView.split('-').map(Number),days=new Date(year,month,0).getDate();
+   const byDate=logs.reduce((result,x)=>{result[x.date]=(result[x.date]||0)+Number(x.minutes||0);return result;},{});
+   const skillRows=countBy(logs,'skill'),topicRows=countBy(logs,'topic'),advice=planningAdvice(logs);
+   const firstDay=new Date(year,month-1,1).getDay(),heat=[];
+   for(let i=0;i<firstDay;i++)heat.push('<div></div>');
+   for(let d=1;d<=days;d++){
+    const key=`${monthView}-${String(d).padStart(2,'0')}`,m=byDate[key]||0,level=m===0?0:m<30?1:m<60?2:3;
+    heat.push(`<div class="heat-cell ${level?'level-'+level:''}" title="${m} phút"><strong>${d}</strong>${m?`${m} phút`:'—'}</div>`);
+   }
+   return `<div class="month-head card"><div><h2>Theo dõi tháng</h2><div class="muted">${monthName(monthView)}</div></div><input id="monthPicker" type="month" value="${monthView}"></div>
+   <div class="grid"><div class="card span3"><div class="muted">Tổng thời gian</div><div class="metric">${hours(minutes)}</div></div><div class="card span3"><div class="muted">Ngày học</div><div class="metric">${activeDays}/${days}</div></div><div class="card span3"><div class="muted">Buổi hoàn thành</div><div class="metric">${completedCount}</div></div><div class="card span3"><div class="muted">Trung bình / buổi</div><div class="metric">${advice.avg} phút</div></div>
+   <section class="card span8"><h2>Lịch học theo ngày</h2><div class="heatmap">${heat.join('')}</div><div class="muted" style="margin-top:10px">Màu càng đậm = thời lượng học càng cao.</div></section>
+   <section class="card span4"><h2>Phân bổ kỹ năng</h2>${skillRows.length?skillRows.map(([name,count],i)=>`<div class="rank"><b>${i+1}</b><span>${SKILL_VI[name]||name}</span><span class="muted">${count} buổi</span></div>`).join(''):'<div class="empty">Chưa có dữ liệu tháng này.</div>'}</section>
+   <section class="card span6"><h2>Chủ đề học nhiều nhất</h2>${topicRows.length?topicRows.slice(0,8).map(([name,count],i)=>`<div class="rank"><b>${i+1}</b><span>${esc(name)}</span><span class="muted">${count} buổi</span></div>`).join(''):'<div class="empty">Chưa có dữ liệu.</div>'}</section>
+   <section class="card span6"><h2>Gợi ý kế hoạch dựa trên thói quen</h2><div class="planning-tip">${esc(advice.text)}</div><div class="muted" style="margin-top:10px">Mẫu: ${advice.day} · ${advice.avg} phút/buổi · Chủ đề nổi bật: ${esc(advice.topic)}</div></section></div>`;
+  },
+ resources(){
+  const rows=state.resources.filter(inFilter).filter(x=>!filterSkill||x.skill===filterSkill).filter(x=>!filterStatus||x.status===filterStatus);
+  return `<div class="filter card"><button class="btn primary" onclick="openResource()">+ Thêm nguồn</button><select id="resLang">${option(['All','English','Chinese','French'],filterLang,'Tất cả ngôn ngữ')}</select><select id="resSkill">${option(SKILLS,filterSkill,'Mọi kỹ năng')}</select><select id="resStatus">${option(['Not Started','In Progress','Completed'],filterStatus,'Mọi trạng thái')}</select></div>
+  <div class="card table-wrap">${rows.length?`<table><thead><tr><th>Tên nguồn</th><th>Kỹ năng</th><th>Loại</th><th>Trình độ</th><th>Trạng thái</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td>${tag(x.lang)} <strong>${x.link?`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>`:esc(x.name)}</strong><div class="muted">${esc(x.note||'')}</div></td><td>${SKILL_VI[x.skill]}</td><td>${esc(x.type)}</td><td>${esc(x.level)}</td><td>${esc(x.status)}</td><td><button class="btn" onclick="openResource('${x.id}')">Sửa</button> <button class="btn danger" onclick="remove('resources','${x.id}')">Xóa</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Chưa có nguồn học nào.</div>'}</div>`;
+ },
+ journal(){
+  const rows=state.logs.filter(inFilter).filter(x=>!filterSkill||x.skill===filterSkill).filter(x=>!filterStatus||x.status===filterStatus).slice().sort((a,b)=>b.date.localeCompare(a.date));
+  return `<div class="filter card"><button class="btn primary" onclick="openLog()">+ Ghi buổi học</button><select id="logLang">${option(['All','English','Chinese','French'],filterLang,'Tất cả ngôn ngữ')}</select><select id="logSkill">${option(SKILLS,filterSkill,'Mọi kỹ năng')}</select><select id="logStatus">${option(['In Progress','Completed'],filterStatus,'Mọi trạng thái')}</select></div>
+  <div class="card table-wrap">${rows.length?`<table><thead><tr><th>Ngày</th><th>Kỹ năng</th><th>Chủ đề / kết quả</th><th>Nguồn</th><th>Thời gian</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.date}</td><td>${tag(x.lang)} ${SKILL_VI[x.skill]}</td><td><strong>${esc(x.topic)}</strong><div class="muted">${esc(x.learned||x.note||'')}</div></td><td>${esc(x.resource||'—')}</td><td>${x.minutes||0} phút<br><span class="muted">Hiểu ${x.confidence||'—'}/5</span></td><td><button class="btn" onclick="openLog(null,'${x.id}')">Sửa</button> <button class="btn danger" onclick="remove('logs','${x.id}')">Xóa</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Chưa có nhật ký học tập.</div>'}</div>`;
+ },
+ vocabulary(){
+  const rows=state.vocabulary.filter(inFilter).filter(x=>!filterSkill||x.skill===filterSkill);
+  const value=x=>esc(x||'—');
+  return `<div class="filter card"><button class="btn primary" onclick="openVocabulary()">+ Nhập nhanh</button><button class="btn" onclick="exportVocabularyCsv()">Xuất CSV</button><select id="vocabLang">${option(['All','English','Chinese','French'],filterLang,'Tất cả ngôn ngữ')}</select><select id="vocabSkill">${option(SKILLS,filterSkill,'Mọi kỹ năng')}</select></div>
+  <div class="card table-wrap">${rows.length?`<table class="vocab-table"><thead><tr><th>Date</th><th>Word / Phrase</th><th>Topic</th><th>Meaning (EN)</th><th>Meaning (VN)</th><th>Note</th><th>IPA</th><th>Word Families</th><th>Top collocations (3–5)</th><th>Example (From Source/Context)</th><th>Source</th><th>Active Recall</th><th>Ôn tiếp</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td>${value(x.date)}</td><td>${tag(x.lang)} <strong>${value(x.term)}</strong></td><td>${value(x.topic)}</td><td>${value(x.meaningEn||x.meaning)}</td><td>${value(x.meaningVi)}</td><td>${value(x.note)}</td><td>${value(x.ipa)}</td><td>${value(x.wordFamilies)}</td><td>${value(x.collocations)}</td><td>${value(x.example)}</td><td>${value(x.source)}</td><td>${x.activeRecall?'Có':'Không'}</td><td>${value(x.nextReview)}</td><td><button class="btn" onclick="openVocabulary('${x.id}')">Sửa</button><button class="btn" onclick="reviewCard('${x.id}',true)">Nhớ</button><button class="btn" onclick="reviewCard('${x.id}',false)">Lại</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Thêm từ mới để bắt đầu ôn tập theo khoảng cách.</div>'}</div>`;
+ },
+ review(){
+  const logs=state.logs.filter(inFilter),all=activeLanguages().flatMap(l=>SKILLS.map(s=>[l,s]));
+  const weak=all.filter(([l,s])=>{const g=getGoal(l.key,s),c=completed(l.key,s);return c<Number(g.target||0)}).slice(0,12);
+  const due=state.vocabulary.filter(inFilter).filter(v=>v.nextReview<=today()).slice(0,10);
+  const key=`${today().slice(0,7)}|${filterLang}`;
+  const note=state.notes[key]||'';
+  return `<div class="grid"><section class="card span6"><h2>Kỹ năng cần ưu tiên</h2>${weak.length?weak.map(([l,s])=>`<div class="goal"><span>${tag(l.key)} ${SKILL_VI[s]}</span><div class="bar ${l.key.toLowerCase()}"><i style="width:${pct(completed(l.key,s),getGoal(l.key,s).target)}%"></i></div><span class="muted">${completed(l.key,s)}/${getGoal(l.key,s).target||0}</span></div>`).join(''):'<div class="empty">Bạn đã hoàn thành mọi mục tiêu hiện tại.</div>'}</section>
+  <section class="card span6"><h2>Ôn tập hôm nay</h2>${due.length?due.map(v=>`<div class="list-item"><div><strong>${esc(v.term)}</strong><div class="muted">${esc(v.meaning)}</div></div><div><button class="btn" onclick="reviewCard('${v.id}',true)">Nhớ</button><button class="btn" onclick="reviewCard('${v.id}',false)">Lại</button></div></div>`).join(''):'<div class="empty">Không có từ nào cần ôn hôm nay.</div>'}</section>
+  <section class="card span12"><h2>Nhật ký tự đánh giá tháng này</h2><textarea id="reviewNote" placeholder="Điểm mạnh, điểm yếu, điều muốn thay đổi...">${esc(note)}</textarea><div class="actions" style="margin-top:10px"><button class="btn primary" onclick="saveReview()">Lưu đánh giá</button></div></section></div>`;
+ },
+ settings(){
+  const p=state.profile;
+  return `<div class="grid"><section class="card span6"><h2>Hồ sơ cá nhân</h2><div class="field"><label>Tên hiển thị</label><input id="profileName" value="${esc(p.name)}"></div><div class="field"><label>Mục tiêu mỗi ngày (phút)</label><input id="dailyMinutes" type="number" min="5" value="${p.dailyMinutes||30}"></div><div class="field"><label>Mục tiêu đến ngày</label><input id="targetDate" type="date" value="${esc(p.targetDate)}"></div><div class="field"><label>Giao diện</label><select id="theme">${option(['light','dark'],p.theme,'')}</select></div><button class="btn primary" onclick="saveProfile()">Lưu hồ sơ</button></section>
+  <section class="card span6"><h2>Mục tiêu theo kỹ năng</h2>${activeLanguages().map(l=>`<h3>${l.flag} ${l.name}</h3>${SKILLS.map(s=>{const g=getGoal(l.key,s);return `<div class="two"><div class="field"><label>${SKILL_VI[s]} - tổng bài</label><input type="number" min="1" value="${g.target||20}" onchange="setGoal('${l.key}','${s}','target',+this.value||1);render()"></div><div class="field"><label>Trình độ hiện tại</label><select onchange="setGoal('${l.key}','${s}','currentLevel',this.value);render()">${option(l.levels,g.currentLevel,'Chọn')}</select></div></div>`}).join('')}`).join('')}</section>
+  <section class="card span12"><h2>Dữ liệu</h2><p class="muted">Dữ liệu được lưu trên trình duyệt này. Hãy xuất bản sao trước khi đổi thiết bị.</p><div class="actions" style="justify-content:flex-start"><button class="btn" onclick="exportData()">Tải bản sao lưu</button><button class="btn" onclick="$('#importFile').click()">Nhập dữ liệu</button><input id="importFile" type="file" accept="application/json" hidden></div></section></div>`;
+ }
+};
+function openModal(title,html,onSave){document.body.insertAdjacentHTML('beforeend',`<div class="modal" id="modal"><div class="modal-panel"><div class="modal-head"><h2>${title}</h2><button class="icon-btn" onclick="closeModal()">×</button></div>${html}<div class="actions" style="margin-top:14px"><button class="btn" onclick="closeModal()">Hủy</button><button class="btn primary" id="modalSave">Lưu</button></div></div></div>`);$('#modalSave').onclick=onSave}
+function closeModal(){ $('#modal')?.remove()}
+function openResource(id=''){
+ const x=id?state.resources.find(r=>r.id===id):{lang:filterLang==='All'?'English':filterLang,skill:'Listening',type:'Website',level:'Beginner',status:'Not Started'};
+ openModal(id?'Sửa nguồn học':'Thêm nguồn học',`<div class="two"><div class="field"><label>Tên nguồn</label><input id="rName" value="${esc(x.name||'')}"></div><div class="field"><label>Ngôn ngữ</label><select id="rLang">${option(LANGS.map(l=>l.key),x.lang)}</select></div></div><div class="two"><div class="field"><label>Kỹ năng</label><select id="rSkill">${option(SKILLS,x.skill)}</select></div><div class="field"><label>Loại</label><select id="rType">${option(TYPES,x.type)}</select></div></div><div class="two"><div class="field"><label>Trình độ</label><input id="rLevel" value="${esc(x.level||'')}"></div><div class="field"><label>Trạng thái</label><select id="rStatus">${option(['Not Started','In Progress','Completed'],x.status)}</select></div></div><div class="field"><label>Link</label><input id="rLink" type="url" value="${esc(x.link||'')}"></div><div class="field"><label>Ghi chú</label><textarea id="rNote">${esc(x.note||'')}</textarea></div>`,()=>{
+  const name=$('#rName').value.trim();if(!name)return alert('Vui lòng nhập tên nguồn.');
+  const data={lang:$('#rLang').value,skill:$('#rSkill').value,type:$('#rType').value,level:$('#rLevel').value,status:$('#rStatus').value,link:$('#rLink').value.trim(),note:$('#rNote').value.trim(),name};
+  if(id)Object.assign(state.resources.find(r=>r.id===id),data);else state.resources.push({id:uid(),...data});save();closeModal();render();
+ });
+}
+function openLog(lang='',id=''){
+ const x=id?state.logs.find(l=>l.id===id):{lang:lang||(filterLang==='All'?'English':filterLang),date:today(),skill:'Listening',status:'Completed',minutes:30,confidence:'3'};
+ openModal(id?'Sửa buổi học':'Ghi buổi học',`<div class="two"><div class="field"><label>Ngày</label><input id="lDate" type="date" value="${x.date||today()}"></div><div class="field"><label>Ngôn ngữ</label><select id="lLang">${option(LANGS.map(l=>l.key),x.lang)}</select></div></div><div class="two"><div class="field"><label>Kỹ năng</label><select id="lSkill">${option(SKILLS,x.skill)}</select></div><div class="field"><label>Trạng thái</label><select id="lStatus">${option(['In Progress','Completed'],x.status)}</select></div></div><div class="field"><label>Chủ đề</label><input id="lTopic" value="${esc(x.topic||'')}"></div><div class="two"><div class="field"><label>Nguồn</label><input id="lResource" value="${esc(x.resource||'')}"></div><div class="field"><label>Thời gian (phút)</label><input id="lMinutes" type="number" min="1" value="${x.minutes||30}"></div></div><div class="field"><label>Đã học được gì?</label><textarea id="lLearned">${esc(x.learned||'')}</textarea></div><div class="field"><label>Mức độ hiểu (1-5)</label><select id="lConfidence">${option(['1','2','3','4','5'],String(x.confidence||3))}</select></div><div class="field"><label>Ghi chú / cần cải thiện</label><textarea id="lNote">${esc(x.note||'')}</textarea></div>`,()=>{
+  const topic=$('#lTopic').value.trim();if(!topic)return alert('Vui lòng nhập chủ đề.');
+  const data={date:$('#lDate').value,lang:$('#lLang').value,skill:$('#lSkill').value,status:$('#lStatus').value,topic,resource:$('#lResource').value.trim(),minutes:+$('#lMinutes').value||0,learned:$('#lLearned').value.trim(),confidence:+$('#lConfidence').value,note:$('#lNote').value.trim()};
+  if(id)Object.assign(state.logs.find(l=>l.id===id),data);else state.logs.push({id:uid(),...data});save();closeModal();render();
+ });
+}
+function openVocabulary(id=''){
+ const x=id?state.vocabulary.find(v=>v.id===id):{lang:filterLang==='All'?'English':filterLang,date:today(),skill:'Vocabulary',activeRecall:false};
+ const active=x.activeRecall?' checked':'';
+ openModal(id?'Sửa từ vựng':'Nhập từ vựng nhanh',`<div class="notice">Nhập một từ bên dưới hoặc paste nhiều dòng theo thứ tự: Date → Word/Phrase → Topic → Meaning (EN) → Meaning (VN) → Note → IPA → Word Families → Top collocations → Example → Source → Active Recall (Yes/No).</div>
+ <div class="two"><div class="field"><label>Date</label><input id="vDate" type="date" value="${esc(x.date||today())}"></div><div class="field"><label>Ngôn ngữ</label><select id="vLang">${option(LANGS.map(l=>l.key),x.lang)}</select></div></div>
+ <div class="two"><div class="field"><label>Word / Phrase</label><input id="vTerm" value="${esc(x.term||'')}"></div><div class="field"><label>Topic</label><input id="vTopic" value="${esc(x.topic||'')}"></div></div>
+ <div class="two"><div class="field"><label>Meaning (EN)</label><input id="vMeaningEn" value="${esc(x.meaningEn||x.meaning||'')}"></div><div class="field"><label>Meaning (VN)</label><input id="vMeaningVi" value="${esc(x.meaningVi||'')}"></div></div>
+ <div class="field"><label>Note</label><textarea id="vNote">${esc(x.note||'')}</textarea></div>
+ <div class="two"><div class="field"><label>IPA</label><input id="vIpa" value="${esc(x.ipa||'')}"></div><div class="field"><label>Word Families</label><input id="vFamilies" value="${esc(x.wordFamilies||'')}"></div></div>
+ <div class="field"><label>Top collocations (3–5)</label><input id="vCollocations" value="${esc(x.collocations||'')}"></div>
+ <div class="field"><label>Example (From Source/Context)</label><textarea id="vExample">${esc(x.example||'')}</textarea></div>
+ <div class="two"><div class="field"><label>Source</label><input id="vSource" value="${esc(x.source||'')}"></div><div class="field"><label>Active Recall</label><select id="vActive">${option(['No','Yes'],x.activeRecall?'Yes':'No')}</select></div></div>
+ <div class="field"><label>Nhập nhanh nhiều dòng (tab-separated)</label><textarea id="vBulk" placeholder="2026-12-10&#9;break the ice&#9;Conversation&#9;..."></textarea><div class="muted">Nếu có dữ liệu ở đây, các dòng này sẽ được nhập thay vì form đơn.</div></div>`,()=>{
+  const bulk=$('#vBulk').value.trim();
+  if(bulk){
+   const rows=bulk.split(/\r?\n/).map(line=>line.split('\t'));
+   const invalid=rows.find(cols=>cols.length!==12);
+   if(invalid)return alert('Mỗi dòng cần đúng 12 cột, phân tách bằng Tab.');
+   rows.forEach(cols=>{
+    const [date,term,topic,meaningEn,meaningVi,note,ipa,wordFamilies,collocations,example,source,activeRecall]=cols.map(v=>v.trim());
+    if(!term)return;
+    state.vocabulary.push({id:uid(),date:date||today(),lang:$('#vLang').value,skill:'Vocabulary',term,topic,meaningEn,meaningVi,note,ipa,wordFamilies,collocations,example,source,activeRecall:/^(yes|y|có|true|1)$/i.test(activeRecall),box:1,nextReview:today()});
+   });
+  }else{
+   const term=$('#vTerm').value.trim();if(!term)return alert('Vui lòng nhập Word / Phrase.');
+   const data={date:$('#vDate').value||today(),lang:$('#vLang').value,skill:'Vocabulary',term,topic:$('#vTopic').value.trim(),meaningEn:$('#vMeaningEn').value.trim(),meaningVi:$('#vMeaningVi').value.trim(),note:$('#vNote').value.trim(),ipa:$('#vIpa').value.trim(),wordFamilies:$('#vFamilies').value.trim(),collocations:$('#vCollocations').value.trim(),example:$('#vExample').value.trim(),source:$('#vSource').value.trim(),activeRecall:$('#vActive').value==='Yes'};
+   if(id)Object.assign(state.vocabulary.find(v=>v.id===id),data);else state.vocabulary.push({id:uid(),...data,box:1,nextReview:today()});
+  }
+  save();closeModal();render();
+ });
+}
+function reviewCard(id,remembered){const v=state.vocabulary.find(x=>x.id===id);if(!v)return;v.box=remembered?Math.min(5,v.box+1):1;const intervals=[0,1,3,7,14,30];const d=new Date();d.setDate(d.getDate()+intervals[v.box]);v.nextReview=todayOf(d);save();render()}
+function remove(kind,id){if(!confirm('Bạn chắc chắn muốn xóa mục này?'))return;state[kind]=state[kind].filter(x=>x.id!==id);save();render()}
+function saveProfile(){state.profile={name:$('#profileName').value.trim(),dailyMinutes:+$('#dailyMinutes').value||30,targetDate:$('#targetDate').value,theme:$('#theme').value};save();render()}
+function saveReview(){const key=`${today().slice(0,7)}|${filterLang}`;state.notes[key]=$('#reviewNote').value.trim();save()}
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`language-journey-${today()}.json`;a.click();URL.revokeObjectURL(a.href)}
+function exportVocabularyCsv(){
+ const headers=['Date','Word / Phrase','Topic','Meaning (EN)','Meaning (VN)','Note','IPA','Word Families','Top collocations (3–5)','Example (From Source/Context)','Source','Active Recall'];
+ const rows=state.vocabulary.filter(inFilter).map(v=>[v.date,v.term,v.topic,v.meaningEn||v.meaning,v.meaningVi,v.note,v.ipa,v.wordFamilies,v.collocations,v.example,v.source,v.activeRecall?'Yes':'No']);
+ const csv=[headers,...rows].map(row=>row.map(value=>`"${String(value??'').replaceAll('"','""')}"`).join(',')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=`vocabulary-${today()}.csv`;a.click();URL.revokeObjectURL(a.href);
+}
+function importData(file){const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data.resources||!data.logs||!data.vocabulary)throw new Error();state={...structuredClone(empty),...data,profile:{...empty.profile,...data.profile}};save();render()}catch{alert('Tệp dữ liệu không hợp lệ.')}};reader.readAsText(file)}
+function bindFilters(prefix){const map={Lang:'filterLang',Skill:'filterSkill',Status:'filterStatus'};Object.entries(map).forEach(([part,key])=>{$(`#${prefix}${part}`)?.addEventListener('change',e=>{if(key==='filterLang')filterLang=e.target.value;if(key==='filterSkill')filterSkill=e.target.value;if(key==='filterStatus')filterStatus=e.target.value;render()})})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render()}});
+$('#themeBtn').onclick=()=>{state.profile.theme=state.profile.theme==='dark'?'light':'dark';save();render()};
+$('#quickBtn').onclick=()=>openLog();
+$('#exportBtn').onclick=exportData;
+document.addEventListener('change',e=>{if(e.target.id==='importFile'&&e.target.files[0])importData(e.target.files[0]);});
+document.addEventListener('DOMContentLoaded',()=>{});
+const observer=new MutationObserver(()=>{bindFilters('dash');bindFilters('res');bindFilters('log');bindFilters('vocab');$('#monthPicker')?.addEventListener('change',e=>{monthView=e.target.value;render()},{once:true})});observer.observe($('#view'),{childList:true});
+render();
+</script>
+</body>
+</html>

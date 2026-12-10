@@ -1,12 +1,8 @@
 {
-  "name": "troi-lai-sang-cms",
+  "name": "languge",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vercel dev",
-    "build": "node scripts/verify-static.js"
-  },
-  "dependencies": {
-    "@vercel/postgres": "^0.10.0"
+    "build": "node scripts/build.js"
   }
 }
