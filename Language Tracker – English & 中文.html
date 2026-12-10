@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Language Tracker – English & 中文</title>
+<meta name="claude:search" content="Ứng dụng theo dõi tự học tiếng Anh và tiếng Trung. Có dashboard, nguồn học, nhật ký học tập, bảng tiến độ theo kỹ năng và tổng kết tuần/tháng. Giao diện tối giản, giống một learning journal hoặc habit tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--tx:#1d1d1f;--mu:#6b6b72;--bd:#e5e5e0;--en:#2563eb;--enb:#e8f0fe;--zh:#e8590c;--zhb:#fdeee6;--ok:#16a34a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151517;--card:#1f1f22;--tx:#ececee;--mu:#9a9aa2;--bd:#323236;--en:#6ea0ff;--enb:#1b2a4a;--zh:#ff9158;--zhb:#47281a;--ok:#4ade80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151517;--card:#1f1f22;--tx:#ececee;--mu:#9a9aa2;--bd:#323236;--en:#6ea0ff;--enb:#1b2a4a;--zh:#ff9158;--zhb:#47281a;--ok:#4ade80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 10px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--mu);padding:6px 12px;cursor:pointer;font:inherit}
+.seg button.on{background:var(--tx);color:var(--bg)}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--bd);margin-bottom:16px}
+nav button{border:0;background:none;color:var(--mu);padding:8px 12px;cursor:pointer;font:inherit;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.on{color:var(--tx);border-color:var(--tx);font-weight:600}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.g .c{margin:0}
+.n{font-size:26px;font-weight:700}.mu{color:var(--mu);font-size:12px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.bar.en i{background:var(--en)}.bar.zh i{background:var(--zh)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px}
+.tag.English{background:var(--enb);color:var(--en)}.tag.Chinese{background:var(--zhb);color:var(--zh)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:top}th{color:var(--mu);font-weight:500;font-size:12px}
+tr.English td:first-child{box-shadow:inset 3px 0 var(--en)}tr.Chinese td:first-child{box-shadow:inset 3px 0 var(--zh)}
+button.b{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+button.b.p{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+button.l{border:0;background:none;color:var(--mu);cursor:pointer;font:inherit;padding:0 4px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;width:100%}
+textarea{min-height:60px;resize:vertical}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}.fl select,.fl input{width:auto}
+.m{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px;z-index:9}
+.m>div{background:var(--card);border-radius:12px;padding:16px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.m label{display:block;margin:8px 0 2px;color:var(--mu);font-size:12px}
+a{color:var(--en)}.empty{color:var(--mu);padding:12px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><h1>📚 Language Tracker <span class="mu">English · 中文</span></h1>
+<div class="seg" id="lg"></div></div>
+<nav id="nv"></nav>
+<div id="v"></div>
+</div>
+<script>
+const LN=['English','Chinese'],SK=['Listening','Speaking','Reading','Writing','Grammar'],
+ZH={Listening:'听力',Speaking:'口语',Reading:'阅读',Writing:'写作',Grammar:'语法'},
+TY=['YouTube','Website','App','Course','Book','Podcast','Other'],LV=['Beginner','Intermediate','Advanced'],
+RS=['Not Started','In Progress','Completed'],LS=['Completed','In Progress'];
+const TABS=[['dash','Dashboard'],['res','Nguồn học'],['skill','Kỹ năng'],['log','Nhật ký'],['prog','Tiến độ'],['rev','Tổng kết']];
+let S={res:[],log:[],skills:{},rev:{}},tab='dash',lang='All',F={sk:'',st:'',from:'',to:''},per='week';
+try{const d=localStorage.getItem('lt1');if(d)S=Object.assign(S,JSON.parse(d))}catch(e){}
+const save=()=>{try{localStorage.setItem('lt1',JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const today=()=>iso(new Date());
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const lbl=(l,s)=>l=='Chinese'?`${ZH[s]} ${s}`:s;
+const SD=(l,s)=>S.skills[l+'|'+s]||(S.skills[l+'|'+s]={goal:'',level:'',improve:'',total:20});
+const hrs=m=>(m/60).toFixed(1)+'h';
+const inL=x=>lang=='All'||x.lang==lang;
+const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
+const bar=(p,l)=>`<div class="bar ${l=='English'?'en':l=='Chinese'?'zh':''}"><i style="width:${p}%"></i></div>`;
+const tag=l=>`<span class="tag ${l}">${l=='English'?'EN':'中文'}</span>`;
+function done(l,s){return S.log.filter(x=>x.lang==l&&x.skill==s&&x.status=='Completed').length}
+function cnt(l,s){return S.log.filter(x=>x.lang==l&&x.skill==s).length}
+function link(u,t){return u?`<a href="${E(u)}" target="_blank" rel="noopener">${E(t||u)}</a>`:E(t||'')}
+const opts=(a,v,all)=>(all?`<option value="">${all}</option>`:'')+a.map(x=>`<option${x==v?' selected':''}>${x}</option>`).join('');
+
+function head(){
+ $('#lg').innerHTML=['All','English','Chinese'].map(l=>`<button class="${lang==l?'on':''}" onclick="lang='${l}';draw()">${l=='All'?'Cả hai':l=='English'?'🇬🇧 English':'🇨🇳 中文'}</button>`).join('');
+ $('#nv').innerHTML=TABS.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';draw()">${t[1]}</button>`).join('');
+}
+function draw(){head();$('#v').innerHTML=VIEWS[tab]()}
+
+const VIEWS={
+dash(){
+ const L=S.log.filter(inL),mins=L.reduce((a,x)=>a+(+x.dur||0),0),dn=L.filter(x=>x.status=='Completed').length;
+ const lp=l=>{let t=0,c=0;SK.forEach(s=>{t+=+SD(l,s).total||0;c+=done(l,s)});return pct(c,t)};
+ const cut=iso(new Date(Date.now()-14*864e5)),fm={};
+ L.filter(x=>x.date>=cut).forEach(x=>{const k=x.lang+'|'+x.skill;fm[k]=(fm[k]||0)+(+x.dur||0)});
+ const foc=Object.entries(fm).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ const ip=L.filter(x=>x.status=='In Progress').slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+ const rec=L.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+ const pc=l=>`<div class="c"><h2>${tag(l)} Tiến độ ${l=='English'?'tiếng Anh':'tiếng Trung'}</h2><div class="n">${lp(l)}%</div>${bar(lp(l),l)}</div>`;
+ return `<div class="g"><div class="c"><div class="mu">Tổng giờ học</div><div class="n">${hrs(mins)}</div></div>
+ <div class="c"><div class="mu">Bài đã hoàn thành</div><div class="n">${dn}</div></div>
+ ${lang!='Chinese'?pc('English'):''}${lang!='English'?pc('Chinese'):''}</div><br>
+ <div class="g"><div class="c"><h2>Kỹ năng đang tập trung (14 ngày)</h2>${foc.length?foc.map(([k,m])=>{const[l,s]=k.split('|');return`<div style="display:flex;justify-content:space-between;margin:4px 0">${tag(l)} <span>${lbl(l,s)}</span><span class="mu">${hrs(m)}</span></div>`}).join(''):'<div class="empty">Chưa có dữ liệu.</div>'}</div>
+ <div class="c"><h2>Đang học dở</h2>${ip.length?ip.map(x=>`<div style="margin:4px 0">${tag(x.lang)} ${E(x.topic)} <span class="mu">· ${E(x.lesson)}</span></div>`).join(''):'<div class="empty">Không có.</div>'}</div></div>
+ <div class="c"><h2>Lịch sử gần đây</h2>${rec.length?`<div class="tw"><table>${rec.map(x=>`<tr class="${x.lang}"><td>${x.date}</td><td>${lbl(x.lang,x.skill)}</td><td>${E(x.topic)}</td><td>${x.dur||0}'</td><td>${x.status}</td></tr>`).join('')}</table></div>`:'<div class="empty">Hãy thêm buổi học đầu tiên ở tab Nhật ký.</div>'}</div>`;
+},
+res(){
+ let R=S.res.filter(inL).filter(x=>(!F.sk||x.skill==F.sk)&&(!F.st||x.status==F.st));
+ return `<div class="fl"><button class="b p" onclick="openF('res')">+ Thêm nguồn học</button>
+ <select onchange="F.sk=this.value;draw()">${opts(SK,F.sk,'Mọi kỹ năng')}</select>
+ <select onchange="F.st=this.value;draw()">${opts(RS,F.st,'Mọi trạng thái')}</select></div>
+ <div class="c tw">${R.length?`<table><tr><th>Tên</th><th>Kỹ năng</th><th>Loại</th><th>Level</th><th>Trạng thái</th><th>Đã dùng</th><th></th></tr>${R.map(x=>{const u=S.log.filter(l=>l.res==x.name&&l.lang==x.lang);return`<tr class="${x.lang}"><td>${link(x.link,x.name)}<div class="mu">${E(x.notes)}</div></td><td>${lbl(x.lang,x.skill)}</td><td>${x.type}</td><td>${x.level}</td><td>${x.status}</td><td>${u.length} buổi · ${hrs(u.reduce((a,l)=>a+(+l.dur||0),0))}</td><td><button class="l" onclick="openF('res','${x.id}')">Sửa</button><button class="l" onclick="del('res','${x.id}')">Xóa</button></td></tr>`}).join('')}</table>`:'<div class="empty">Chưa có nguồn học nào.</div>'}</div>`;
+},
+skill(){
+ return LN.filter(l=>lang=='All'||l==lang).map(l=>`<div class="c"><h2>${tag(l)} ${l=='English'?'ENGLISH':'CHINESE · 中文'}</h2>${SK.map(s=>{const d=SD(l,s),c=done(l,s),us=S.res.filter(r=>r.lang==l&&r.skill==s&&r.status=='In Progress').map(r=>link(r.link,r.name)).join(', ')||'<span class="mu">chưa có</span>';
+ return`<div style="border-top:1px solid var(--bd);padding:10px 0"><b>${lbl(l,s)}</b> <span class="mu">· ${cnt(l,s)} bài đã học · ${c} hoàn thành · ${pct(c,d.total)}%</span>${bar(pct(c,d.total),l)}
+ <div class="mu" style="margin:6px 0">Nguồn đang dùng: ${us}</div>
+ <div class="row2"><div><div class="mu">Mục tiêu</div><input value="${E(d.goal)}" onchange="SD('${l}','${s}').goal=this.value;save()"></div>
+ <div><div class="mu">Mức độ hiện tại</div><input value="${E(d.level)}" placeholder="vd: B1, HSK2…" onchange="SD('${l}','${s}').level=this.value;save()"></div>
+ <div><div class="mu">Cần cải thiện</div><input value="${E(d.improve)}" onchange="SD('${l}','${s}').improve=this.value;save()"></div>
+ <div><div class="mu">Tổng bài dự kiến</div><input type="number" min="1" value="${d.total}" onchange="SD('${l}','${s}').total=+this.value||1;save();draw()"></div></div></div>`}).join('')}</div>`).join('');
+},
+log(){
+ let R=S.log.filter(inL).filter(x=>(!F.sk||x.skill==F.sk)&&(!F.st||x.status==F.st)&&(!F.from||x.date>=F.from)&&(!F.to||x.date<=F.to)).sort((a,b)=>b.date.localeCompare(a.date));
+ return `<div class="fl"><button class="b p" onclick="openF('log')">+ Ghi buổi học</button>
+ <select onchange="F.sk=this.value;draw()">${opts(SK,F.sk,'Mọi kỹ năng')}</select>
+ <select onchange="F.st=this.value;draw()">${opts(LS,F.st,'Mọi trạng thái')}</select>
+ <input type="date" value="${F.from}" onchange="F.from=this.value;draw()"><input type="date" value="${F.to}" onchange="F.to=this.value;draw()"></div>
+ <div class="c tw">${R.length?`<table><tr><th>Ngày</th><th>Kỹ năng</th><th>Chủ đề / Đã học</th><th>Nguồn · Bài</th><th>Thời gian</th><th>Trạng thái</th><th></th></tr>${R.map(x=>{const r=S.res.find(q=>q.name==x.res&&q.lang==x.lang);return`<tr class="${x.lang}"><td>${x.date}</td><td>${lbl(x.lang,x.skill)}</td><td><b>${E(x.topic)}</b><div>${E(x.learned)}</div><div class="mu">${E(x.notes)}</div></td><td>${r?link(r.link,r.name):E(x.res)}<div class="mu">${E(x.lesson)}</div></td><td>${x.dur||0}' <div class="mu">Hiểu: ${x.self||'-'}/5</div></td><td>${x.status}</td><td><button class="l" onclick="openF('log','${x.id}')">Sửa</button><button class="l" onclick="del('log','${x.id}')">Xóa</button></td></tr>`}).join('')}</table>`:'<div class="empty">Chưa có nhật ký.</div>'}</div>`;
+},
+prog(){
+ const rows=LN.filter(l=>lang=='All'||l==lang).flatMap(l=>SK.map(s=>{const t=+SD(l,s).total||0,c=done(l,s),p=pct(c,t);return`<tr class="${l}"><td>${l}</td><td>${lbl(l,s)}</td><td><input type="number" min="1" style="width:80px" value="${t}" onchange="SD('${l}','${s}').total=+this.value||1;save();draw()"></td><td>${c}</td><td style="min-width:140px">${p}%${bar(p,l)}</td></tr>`}));
+ return `<div class="c tw"><table><tr><th>Language</th><th>Skill</th><th>Total Lessons</th><th>Completed</th><th>Progress</th></tr>${rows.join('')}</table></div><div class="mu">Progress = bài hoàn thành (từ Nhật ký) / tổng bài dự kiến.</div>`;
+},
+rev(){
+ const n=new Date(),dow=(n.getDay()+6)%7,start=per=='week'?iso(new Date(n.getTime()-dow*864e5)):today().slice(0,8)+'01',key=per+':'+start;
+ const L=S.log.filter(inL).filter(x=>x.date>=start&&x.date<=today()),dn=L.filter(x=>x.status=='Completed').length;
+ const by={};L.forEach(x=>{const k=x.lang+'|'+x.skill;by[k]=(by[k]||0)+(+x.dur||0)});
+ const all=LN.filter(l=>lang=='All'||l==lang).flatMap(l=>SK.map(s=>[l,s])),max=Math.max(1,...Object.values(by));
+ const neg=all.filter(([l,s])=>!by[l+'|'+s]);
+ const rs=[...new Set(L.map(x=>x.res).filter(Boolean))],tp=[...new Set(L.map(x=>x.topic))],re=L.filter(x=>x.status=='In Progress'||(x.self&&x.self<=2));
+ const r=S.rev[key]||{};
+ return `<div class="fl"><div class="seg"><button class="${per=='week'?'on':''}" onclick="per='week';draw()">Tuần này</button><button class="${per=='month'?'on':''}" onclick="per='month';draw()">Tháng này</button></div><span class="mu">Từ ${start}</span></div>
+ <div class="g"><div class="c"><div class="mu">Số buổi · bài hoàn thành</div><div class="n">${L.length} · ${dn}</div></div><div class="c"><div class="mu">Thời gian</div><div class="n">${hrs(L.reduce((a,x)=>a+(+x.dur||0),0))}</div></div></div><br>
+ <div class="c"><h2>Thời gian theo kỹ năng</h2>${all.map(([l,s])=>{const m=by[l+'|'+s]||0;return`<div style="display:flex;gap:8px;align-items:center;margin:4px 0">${tag(l)}<span style="width:120px">${lbl(l,s)}</span><div style="flex:1">${bar(pct(m,max),l)}</div><span class="mu" style="width:44px">${hrs(m)}</span></div>`}).join('')}
+ <div class="mu" style="margin-top:8px">Chưa được chú trọng: ${neg.length?neg.map(([l,s])=>lbl(l,s)).join(', '):'không có'}</div></div>
+ <div class="c"><h2>Nguồn đã dùng</h2>${rs.map(E).join(', ')||'<span class="mu">—</span>'}<h2 style="margin-top:12px">Kiến thức đã học</h2>${tp.map(E).join(' · ')||'<span class="mu">—</span>'}<h2 style="margin-top:12px">Cần học lại</h2>${re.map(x=>E(x.topic)+' ('+x.date+')').join(' · ')||'<span class="mu">—</span>'}</div>
+ <div class="c"><h2>Kế hoạch học tiếp theo</h2><textarea onchange="S.rev['${key}']={plan:this.value};save()">${E(r.plan||'')}</textarea></div>`;
+}};
+
+/* forms */
+const FD={res:[['name','Tên nguồn học','t'],['lang','Ngôn ngữ','s',LN],['skill','Kỹ năng','s',SK],['type','Loại','s',TY],['link','Link','t'],['level','Level','s',LV],['status','Trạng thái','s',RS],['notes','Ghi chú','a']],
+log:[['date','Ngày','d'],['lang','Ngôn ngữ','s',LN],['skill','Kỹ năng','s',SK],['topic','Chủ đề','t'],['learned','Đã học được gì','a'],['res','Nguồn học','r'],['lesson','Bài / Chương','t'],['dur','Thời gian (phút)','n'],['status','Trạng thái','s',LS],['self','Tự đánh giá hiểu bài (1-5)','s',['1','2','3','4','5']],['notes','Ghi chú / cần cải thiện','a']]};
+function openF(k,id){
+ const o=id?S[k].find(x=>x.id==id):{lang:lang=='All'?'English':lang,date:today(),status:k=='log'?'Completed':'Not Started',self:'3',dur:30,type:'Website',level:'Beginner',skill:'Listening'};
+ const h=FD[k].map(([f,t,ty,a])=>{let i;
+  if(ty=='s')i=`<select id="f_${f}" ${f=='lang'?'onchange="refRes()"':''}>${opts(a,o[f])}</select>`;
+  else if(ty=='a')i=`<textarea id="f_${f}">${E(o[f]||'')}</textarea>`;
+  else if(ty=='r')i=`<select id="f_res"></select>`;
+  else i=`<input id="f_${f}" type="${ty=='d'?'date':ty=='n'?'number':'text'}" value="${E(o[f]||'')}">`;
+  return`<label>${t}</label>${i}`}).join('');
+ $('#v').insertAdjacentHTML('beforeend',`<div class="m" id="md"><div><h2>${id?'Sửa':'Thêm'}</h2>${h}<div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end"><button class="b" onclick="$('#md').remove()">Hủy</button><button class="b p" onclick="sv('${k}','${id||''}')">Lưu</button></div></div></div>`);
+ if(k=='log'){window._cur=o.res;refRes()}
+}
+function refRes(){const s=$('#f_res');if(!s)return;const l=$('#f_lang').value,cur=s.value||window._cur||'';
+ const n=S.res.filter(r=>r.lang==l).map(r=>r.name);s.innerHTML='<option value="">— không chọn —</option>'+n.map(x=>`<option${x==cur?' selected':''}>${E(x)}</option>`).join('')}
+function sv(k,id){
+ const o={};FD[k].forEach(([f])=>o[f]=$('#f_'+f).value.trim());
+ if(k=='res'&&!o.name||k=='log'&&!o.topic){alert&&0;$('#f_'+(k=='res'?'name':'topic')).style.borderColor='red';return}
+ if(k=='log')o.dur=+o.dur||0,o.self=+o.self;
+ if(id)Object.assign(S[k].find(x=>x.id==id),o);else S[k].push(Object.assign({id:uid()},o));
+ save();draw();
+}
+function del(k,id){const b=event.target;if(b.dataset.c!=1){b.dataset.c=1;b.textContent='Chắc chắn?';return}S[k]=S[k].filter(x=>x.id!=id);save();draw()}
+draw();
+</script>
+</body>
+</html>
